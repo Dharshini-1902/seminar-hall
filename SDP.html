@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seminar Hall Booking</title>
+    <link rel="stylesheet" href="SDP.css"> 
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Seminar Hall Booking</h2>
+
+        <label>Name</label>
+        <input type="text" id="name">
+
+        <label>Date</label>
+        <input type="date" id="date">
+
+        <label>Time</label>
+        <input type="time" id="time">
+
+        <button onclick="bookHall()">Book Now</button>
+
+        <h3>Bookings</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="bookingTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        function bookHall() {
+            const name = document.getElementById("name").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+
+            if (!name || !date || !time) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            const table = document.getElementById("bookingTable");
+            const row = `<tr>
+                            <td>${name}</td>
+                            <td>${date}</td>
+                            <td>${time}</td>
+                        </tr>`;
+            table.innerHTML += row;
+
+            document.getElementById("name").value = "";
+            document.getElementById("date").value = "";
+            document.getElementById("time").value = "";
+        }
+    </script>
+
+</body>
+</html>
